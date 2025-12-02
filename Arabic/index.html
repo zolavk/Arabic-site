@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تجربة قاعدة البيانات - يزيد</title>
+</head>
+<body>
+
+    <h1>نظام تسجيل - تجربة Neon & Netlify</h1>
+
+    <div style="border: 1px solid black; padding: 20px; margin-bottom: 20px;">
+        <h2>إنشاء حساب جديد</h2>
+        <input type="text" id="signupUser" placeholder="اسم المستخدم">
+        <input type="password" id="signupPass" placeholder="كلمة المرور">
+        <button onclick="signup()">تسجيل جديد</button>
+        <p id="signupMsg"></p>
+    </div>
+
+    <div style="border: 1px solid black; padding: 20px;">
+        <h2>تسجيل الدخول</h2>
+        <input type="text" id="loginUser" placeholder="اسم المستخدم">
+        <input type="password" id="loginPass" placeholder="كلمة المرور">
+        <button onclick="login()">دخول</button>
+        <p id="loginMsg"></p>
+    </div>
+
+    <script>
+        // دالة إنشاء الحساب
+        async function signup() {
+            const username = document.getElementById('signupUser').value;
+            const password = document.getElementById('signupPass').value;
+
+            const response = await fetch('/.netlify/functions/signup', {
+                method: 'POST',
+                body: JSON.stringify({ username, password })
+            });
+            
+            const data = await response.json();
+            document.getElementById('signupMsg').innerText = data.message || data.error;
+        }
+
+        // دالة تسجيل الدخول
+        async function login() {
+            const username = document.getElementById('loginUser').value;
+            const password = document.getElementById('loginPass').value;
+
+            const response = await fetch('/.netlify/functions/login', {
+                method: 'POST',
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+            document.getElementById('loginMsg').innerText = data.message;
+        }
+    </script>
+</body>
+</html>
